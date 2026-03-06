@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Notes Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+margin:0;
+padding:40px;
+}
+
+.container{
+background:white;
+max-width:650px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+h2{
+margin:0;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.create{
+background:#007bff;
+color:white;
+}
+
+.create:hover{
+background:#0056b3;
+}
+
+.logout{
+background:red;
+color:white;
+}
+
+.logout:hover{
+background:#c40000;
+}
+
+.notes{
+margin-top:20px;
+}
+
+.note{
+background:#f4f4f4;
+padding:12px;
+margin-top:10px;
+border-radius:6px;
+}
+
+.note-title{
+font-weight:bold;
+margin-bottom:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h2>📝 Notes Dashboard</h2>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<input id="title" placeholder="Note Title">
+
+<input id="content" placeholder="Write your note...">
+
+<button class="create" onclick="createNote()">Create Note</button>
+
+<div class="notes">
+
+<h3>Your Notes</h3>
+
+<ul id="notes"></ul>
+
+</div>
+
+</div>
+
+<script>
+
+if (!localStorage.getItem("token")) {
+window.location = "index.html";
+}
+
+window.onload = function(){
+loadNotes();
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
